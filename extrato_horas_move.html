@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Hours | Extrato de Horas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f6fa;
+            --surface: #ffffff;
+            --surface-alt: #f9fafc;
+            --text: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-light: #eef2ff;
+            --primary-soft: #e0e7ff;
+            --success: #059669;
+            --success-light: #ecfdf5;
+            --warning: #d97706;
+            --warning-light: #fffbeb;
+            --danger: #dc2626;
+            --danger-light: #fef2f2;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.04), 0 10px 15px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.06), 0 10px 10px rgba(0, 0, 0, 0.03);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-mono: 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 0;
+        }
+        .logo-title-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .logo-icon {
+            width: 200px;
+            height: auto;
+            background: none;
+            border-radius: var(--radius);
+            box-shadow: none;
+            flex-shrink: 0;
+        }
+        .logo-icon img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            background: none;
+        }
+        .title-block {
+            text-align: left;
+        }
+        .title-block h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .title-block .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            transition: box-shadow var(--transition), border-color var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--border);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .card-header .section-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .card-header .section-icon.params {
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+        .card-header .section-icon.breakdown {
+            background: #f0fdf4;
+            color: #059669;
+        }
+        .card-header h2 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: -0.01em;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .input-group {
+            flex: 1 1 180px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .input-group label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text);
+            background: var(--surface-alt);
+            transition: all var(--transition);
+            outline: none;
+            appearance: textfield;
+        }
+        .input-group input::-webkit-inner-spin-button,
+        .input-group input::-webkit-outer-spin-button {
+            opacity: 1;
+        }
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.08);
+            background: #fff;
+        }
+        .input-group input::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .badge-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+        .badge-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: -0.01em;
+            transition: all var(--transition);
+        }
+        .badge.pequeno {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        .badge.medio {
+            background: #fffbeb;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+        .badge.grande {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        .badge.indefinido {
+            background: #f8fafc;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+        .badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .badge.pequeno .dot {
+            background: #10b981;
+        }
+        .badge.medio .dot {
+            background: #f59e0b;
+        }
+        .badge.grande .dot {
+            background: #ef4444;
+        }
+        .badge.indefinido .dot {
+            background: #94a3b8;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: 20px 0;
+        }
+
+        .breakdown-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .breakdown-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--surface-alt);
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            transition: all var(--transition);
+        }
+        .breakdown-item:hover {
+            border-color: var(--border);
+            background: #fff;
+        }
+        .breakdown-item .item-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .breakdown-item .item-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .item-icon.matrix {
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+        .item-icon.training {
+            background: #f0fdf4;
+            color: #059669;
+        }
+        .item-icon.setup {
+            background: #fff7ed;
+            color: #ea580c;
+        }
+        .item-icon.test {
+            background: #fdf2f8;
+            color: #be185d;
+        }
+        .item-text .item-title {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text);
+            letter-spacing: -0.01em;
+        }
+        .item-text .item-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .item-hours {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text);
+            font-family: var(--font-mono);
+            white-space: nowrap;
+            letter-spacing: -0.02em;
+        }
+        .item-hours .unit {
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-left: 2px;
+        }
+
+        .extra-section {
+            margin-top: 16px;
+            padding: 16px;
+            background: #fdf2f8;
+            border-radius: var(--radius-sm);
+            border: 1px solid #fce7f3;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all var(--transition);
+        }
+        .extra-section.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            background: #f8fafc;
+            border-color: #f1f5f9;
+        }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .checkbox-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        .checkbox-row label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            cursor: pointer;
+        }
+        .extra-input-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 28px;
+        }
+        .extra-input-row input {
+            width: 100px;
+            padding: 8px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            background: #fff;
+            outline: none;
+            transition: all var(--transition);
+        }
+        .extra-input-row input:focus {
+            border-color: #be185d;
+            box-shadow: 0 0 0 3px rgba(190, 24, 93, 0.06);
+        }
+        .extra-input-row span {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .grande-section {
+            margin-top: 16px;
+            padding: 14px 16px;
+            background: #fef2f2;
+            border-radius: var(--radius-sm);
+            border: 1px solid #fecaca;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .grande-section .alert-icon {
+            font-size: 1.2rem;
+        }
+        .grande-section span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #991b1b;
+            flex: 1;
+        }
+        .grande-section input {
+            width: 120px;
+            padding: 8px 12px;
+            border: 1.5px solid #fecaca;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #991b1b;
+            background: #fff;
+            outline: none;
+            transition: all var(--transition);
+        }
+        .grande-section input:focus {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.06);
+        }
+
+        .total-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: var(--radius);
+            margin-top: 20px;
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.2);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .total-bar .total-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.85;
+        }
+        .total-bar .total-value {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+        .total-bar .total-value .unit {
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0.7;
+            margin-left: 4px;
+        }
+        .total-bar.undefined {
+            background: #f1f5f9;
+            color: #64748b;
+            box-shadow: none;
+        }
+        .action-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: -0.01em;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline {
+            background: #fff;
+            color: var(--text);
+            border: 1.5px solid var(--border);
+        }
+        .btn-outline:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+            .card {
+                padding: 20px 18px;
+            }
+            .input-row {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .total-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .total-bar .total-value {
+                font-size: 1.6rem;
+            }
+            .badge-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .logo-title-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .logo-icon {
+                width: 160px;
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+            .btn,
+            .action-row {
+                display: none;
+            }
+            .total-bar {
+                box-shadow: none;
+            }
+            .logo-icon img {
+                mix-blend-mode: normal;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.35s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse {
+            animation: pulse 0.6s ease-out;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo-title-group">
+                <div class="logo-icon">
+                    <img src="logo2.png" alt="Logo" />
+                </div>
+                <div class="title-block">
+                    <h1>Setup Hours</h1>
+                    <p class="subtitle">Extrato de horas para setup de sistema</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="card fade-in" id="paramsCard">
+            <div class="card-header">
+                <div class="section-icon params">📋</div>
+                <h2>Parâmetros do Cliente</h2>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="cnpjInput">Número de CNPJs</label>
+                    <input type="number" id="cnpjInput" placeholder="Ex: 3" min="1" max="100" value="">
+                </div>
+                <div class="input-group">
+                    <label for="usuariosInput">Número de Usuários</label>
+                    <input type="number" id="usuariosInput" placeholder="Ex: 4" min="1" max="500" value="">
+                </div>
+            </div>
+            <div class="badge-row" id="badgeRow">
+                <span class="badge-label">Porte identificado:</span>
+                <span class="badge indefinido" id="porteBadge">
+                    <span class="dot"></span> Preencha os campos
+                </span>
+            </div>
+            <div id="grandeExtraContainer" style="display: none;">
+                <div class="grande-section" id="grandeSection">
+                    <span class="alert-icon">⚠️</span>
+                    <span>Cliente Grande: horas de setup devem ser definidas pelo time de projetos.</span>
+                    <input type="number" id="horasGrandeInput" placeholder="Horas setup" min="0" step="0.5" value="">
+                    <span style="font-size:0.75rem;color:#991b1b;">h</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fade-in" id="breakdownCard">
+            <div class="card-header">
+                <div class="section-icon breakdown">📊</div>
+                <h2>Composição do Extrato</h2>
+            </div>
+            <ul class="breakdown-list" id="breakdownList">
+                <li class="breakdown-item">
+                    <div class="item-info">
+                        <div class="item-icon matrix">🔧</div>
+                        <div class="item-text">
+                            <div class="item-title">Criar Matriz (HMG e PROD)</div>
+                            <div class="item-desc">Configuração inicial da matriz nos ambientes</div>
+                        </div>
+                    </div>
+                    <div class="item-hours">0.5<span class="unit">h</span></div>
+                </li>
+                <li class="breakdown-item">
+                    <div class="item-info">
+                        <div class="item-icon training">🎓</div>
+                        <div class="item-text">
+                            <div class="item-title">Treinamento Key User</div>
+                            <div class="item-desc">Uso do Portal e Aplicativo</div>
+                        </div>
+                    </div>
+                    <div class="item-hours">2.0<span class="unit">h</span></div>
+                </li>
+                <li class="breakdown-item" id="setupItem">
+                    <div class="item-info">
+                        <div class="item-icon setup">⚙️</div>
+                        <div class="item-text">
+                            <div class="item-title" id="setupTitle">Setup (Implementação e Sustentação)</div>
+                            <div class="item-desc" id="setupDesc">Aguardando parâmetros...</div>
+                        </div>
+                    </div>
+                    <div class="item-hours" id="setupHours">—</div>
+                </li>
+                <li class="breakdown-item" id="extraHmgItem" style="display: none;">
+                    <div class="item-info">
+                        <div class="item-icon test">🧪</div>
+                        <div class="item-text">
+                            <div class="item-title">Testes em HMG com apoio NDD</div>
+                            <div class="item-desc">Horas adicionais contratadas</div>
+                        </div>
+                    </div>
+                    <div class="item-hours" id="extraHmgHours">0.0<span class="unit">h</span></div>
+                </li>
+            </ul>
+            <div class="extra-section" id="extraSection">
+                <div class="checkbox-row">
+                    <input type="checkbox" id="hmgCheckbox">
+                    <label for="hmgCheckbox">Adicionar testes em HMG com apoio do time NDD</label>
+                </div>
+                <div class="extra-input-row" id="extraInputRow" style="display: none;">
+                    <input type="number" id="hmgHorasInput" placeholder="Horas" min="0.5" step="0.5" value="4">
+                    <span>horas adicionais</span>
+                </div>
+            </div>
+            <div class="total-bar" id="totalBar">
+                <span class="total-label">Total Estimado</span>
+                <span class="total-value" id="totalValue">—</span>
+            </div>
+            <div class="action-row">
+                <button class="btn btn-outline" id="resetBtn" title="Limpar todos os campos">
+                    <span>↺</span> Limpar
+                </button>
+                <button class="btn btn-primary" id="printBtn" title="Imprimir extrato">
+                    <span>🖨</span> Imprimir Extrato
+                </button>
+            </div>
+        </div>
+
+        <div style="text-align: center; font-size: 0.7rem; color: #94a3b8; margin-top: 8px;">
+            Setup Hours Calculator v1.0 · Atualizado em tempo real
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const cnpjInput = document.getElementById('cnpjInput');
+            const usuariosInput = document.getElementById('usuariosInput');
+            const porteBadge = document.getElementById('porteBadge');
+            const badgeRow = document.getElementById('badgeRow');
+            const grandeExtraContainer = document.getElementById('grandeExtraContainer');
+            const horasGrandeInput = document.getElementById('horasGrandeInput');
+            const setupItem = document.getElementById('setupItem');
+            const setupTitle = document.getElementById('setupTitle');
+            const setupDesc = document.getElementById('setupDesc');
+            const setupHours = document.getElementById('setupHours');
+            const extraHmgItem = document.getElementById('extraHmgItem');
+            const extraHmgHours = document.getElementById('extraHmgHours');
+            const hmgCheckbox = document.getElementById('hmgCheckbox');
+            const hmgHorasInput = document.getElementById('hmgHorasInput');
+            const extraInputRow = document.getElementById('extraInputRow');
+            const totalBar = document.getElementById('totalBar');
+            const totalValue = document.getElementById('totalValue');
+            const resetBtn = document.getElementById('resetBtn');
+            const printBtn = document.getElementById('printBtn');
+            const extraSection = document.getElementById('extraSection');
+
+            const MATRIZ_HOURS = 0.5;
+            const TREINAMENTO_HOURS = 2.0;
+            const SETUP_PEQUENO = 8;
+            const SETUP_MEDIO = 16;
+
+            function parseInput(value) {
+                const parsed = parseInt(value, 10);
+                return isNaN(parsed) || parsed < 0 ? null : parsed;
+            }
+
+            function getPorte(cnpj, usuarios) {
+                if (cnpj === null || usuarios === null) {
+                    return 'indefinido';
+                }
+                if (cnpj <= 5 && usuarios <= 5) {
+                    return 'pequeno';
+                }
+                if (cnpj > 10 || usuarios > 10) {
+                    return 'grande';
+                }
+                if ((cnpj >= 6 && cnpj <= 10) || (usuarios >= 6 && usuarios <= 10)) {
+                    return 'medio';
+                }
+                return 'indefinido';
+            }
+
+            function updateUI() {
+                const cnpj = parseInput(cnpjInput.value);
+                const usuarios = parseInput(usuariosInput.value);
+                const porte = getPorte(cnpj, usuarios);
+
+                porteBadge.classList.remove('pequeno', 'medio', 'grande', 'indefinido');
+                let badgeHTML = '';
+                if (porte === 'pequeno') {
+                    porteBadge.classList.add('pequeno');
+                    badgeHTML = '<span class="dot"></span> Cliente Pequeno (1-5 CNPJs / 1-5 Usuários)';
+                } else if (porte === 'medio') {
+                    porteBadge.classList.add('medio');
+                    badgeHTML = '<span class="dot"></span> Cliente Médio (6-10 CNPJs / 6-10 Usuários)';
+                } else if (porte === 'grande') {
+                    porteBadge.classList.add('grande');
+                    badgeHTML = '<span class="dot"></span> Cliente Grande (+10 CNPJs ou +10 Usuários)';
+                } else {
+                    porteBadge.classList.add('indefinido');
+                    badgeHTML = '<span class="dot"></span> Preencha os campos';
+                }
+                porteBadge.innerHTML = badgeHTML;
+
+                if (porte === 'grande') {
+                    grandeExtraContainer.style.display = 'block';
+                    setupItem.style.display = 'flex';
+                    const horasSetupGrande = parseFloat(horasGrandeInput.value);
+                    if (!isNaN(horasSetupGrande) && horasSetupGrande >= 0) {
+                        setupTitle.textContent = 'Setup (Implementação e Sustentação) - Definido pelo time';
+                        setupDesc.textContent = 'Horas acordadas com projetos';
+                        setupHours.innerHTML = horasSetupGrande.toFixed(1) + '<span class="unit">h</span>';
+                    } else {
+                        setupTitle.textContent = 'Setup (Implementação e Sustentação)';
+                        setupDesc.textContent = 'Aguardando definição do time de projetos';
+                        setupHours.textContent = '—';
+                    }
+                } else {
+                    grandeExtraContainer.style.display = 'none';
+                    setupItem.style.display = 'flex';
+                    if (porte === 'pequeno') {
+                        setupTitle.textContent = 'Setup (Implementação, Apoio e Sustentação)';
+                        setupDesc.textContent = 'Pacote completo para pequeno porte';
+                        setupHours.innerHTML = SETUP_PEQUENO.toFixed(1) + '<span class="unit">h</span>';
+                    } else if (porte === 'medio') {
+                        setupTitle.textContent = 'Setup (Implementação 8h + Sustentação 8h)';
+                        setupDesc.textContent = '8h implementação e apoio, 8h sustentação';
+                        setupHours.innerHTML = SETUP_MEDIO.toFixed(1) + '<span class="unit">h</span>';
+                    } else {
+                        setupTitle.textContent = 'Setup (Implementação e Sustentação)';
+                        setupDesc.textContent = 'Preencha os parâmetros para definir';
+                        setupHours.textContent = '—';
+                    }
+                }
+
+                const hmgChecked = hmgCheckbox.checked;
+                extraInputRow.style.display = hmgChecked ? 'flex' : 'none';
+                if (hmgChecked) {
+                    extraHmgItem.style.display = 'flex';
+                    const extraVal = parseFloat(hmgHorasInput.value);
+                    if (!isNaN(extraVal) && extraVal >= 0) {
+                        extraHmgHours.innerHTML = extraVal.toFixed(1) + '<span class="unit">h</span>';
+                    } else {
+                        extraHmgHours.textContent = '—';
+                    }
+                } else {
+                    extraHmgItem.style.display = 'none';
+                }
+
+                let total = MATRIZ_HOURS + TREINAMENTO_HOURS;
+                let setupContrib = null;
+                let extraContrib = 0;
+                let calculavel = true;
+
+                if (porte === 'pequeno') {
+                    setupContrib = SETUP_PEQUENO;
+                } else if (porte === 'medio') {
+                    setupContrib = SETUP_MEDIO;
+                } else if (porte === 'grande') {
+                    const valGrande = parseFloat(horasGrandeInput.value);
+                    if (!isNaN(valGrande) && valGrande >= 0) {
+                        setupContrib = valGrande;
+                    } else {
+                        calculavel = false;
+                    }
+                } else {
+                    calculavel = false;
+                }
+
+                if (hmgChecked) {
+                    const extraVal = parseFloat(hmgHorasInput.value);
+                    if (!isNaN(extraVal) && extraVal >= 0) {
+                        extraContrib = extraVal;
+                    }
+                }
+
+                if (calculavel && setupContrib !== null) {
+                    total += setupContrib + extraContrib;
+                    totalBar.classList.remove('undefined');
+                    totalValue.innerHTML = total.toFixed(1) + '<span class="unit">h</span>';
+                    totalBar.style.background = 'var(--primary)';
+                    totalBar.style.color = '#fff';
+                    totalBar.style.boxShadow = '0 8px 24px rgba(79, 70, 229, 0.2)';
+                } else {
+                    totalBar.classList.add('undefined');
+                    totalValue.textContent = '—';
+                    totalBar.style.background = '#f1f5f9';
+                    totalBar.style.color = '#64748b';
+                    totalBar.style.boxShadow = 'none';
+                }
+
+                totalValue.classList.add('pulse');
+                setTimeout(() => totalValue.classList.remove('pulse'), 600);
+            }
+
+            function resetAll() {
+                cnpjInput.value = '';
+                usuariosInput.value = '';
+                horasGrandeInput.value = '';
+                hmgCheckbox.checked = false;
+                hmgHorasInput.value = '4';
+                extraInputRow.style.display = 'none';
+                extraHmgItem.style.display = 'none';
+                grandeExtraContainer.style.display = 'none';
+                updateUI();
+                document.querySelectorAll('.card').forEach(c => {
+                    c.classList.add('fade-in');
+                    setTimeout(() => c.classList.remove('fade-in'), 400);
+                });
+            }
+
+            cnpjInput.addEventListener('input', updateUI);
+            usuariosInput.addEventListener('input', updateUI);
+            horasGrandeInput.addEventListener('input', updateUI);
+            hmgCheckbox.addEventListener('change', updateUI);
+            hmgHorasInput.addEventListener('input', updateUI);
+            resetBtn.addEventListener('click', resetAll);
+            printBtn.addEventListener('click', () => window.print());
+
+            updateUI();
+        })();
+    </script>
+</body>
+</html>
