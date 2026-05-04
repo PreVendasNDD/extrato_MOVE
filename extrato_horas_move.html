@@ -84,16 +84,12 @@
             width: 200px;
             height: auto;
             background: none;
-            border-radius: var(--radius);
-            box-shadow: none;
             flex-shrink: 0;
         }
-        .logo-icon img {
+        .logo-icon svg {
             width: 100%;
             height: auto;
-            object-fit: contain;
-            mix-blend-mode: multiply;
-            background: none;
+            display: block;
         }
         .title-block {
             text-align: left;
@@ -573,9 +569,6 @@
             .total-bar {
                 box-shadow: none;
             }
-            .logo-icon img {
-                mix-blend-mode: normal;
-            }
         }
 
         .fade-in {
@@ -600,7 +593,17 @@
         <header class="header">
             <div class="logo-title-group">
                 <div class="logo-icon">
-                    <img src="logo2.png" alt="Logo" />
+                    <!-- Logo em SVG (substitui o arquivo ausente) -->
+                    <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#4f46e5"/>
+                                <stop offset="100%" stop-color="#7c3aed"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="10" y="10" width="180" height="60" rx="16" fill="url(#logoGrad)"/>
+                        <text x="100" y="52" text-anchor="middle" fill="white" font-size="28" font-weight="700" font-family="Inter, sans-serif" letter-spacing="1">NDD</text>
+                    </svg>
                 </div>
                 <div class="title-block">
                     <h1>Setup Hours</h1>
